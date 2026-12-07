@@ -6,7 +6,15 @@
 
 ## Contents
 
+- [Jest async API](#jest-async-api)
 - [Links](#links)<!-- endToc -->
+
+## Jest async API
+
+`verifyAllCombinationsAsync(callback, ...variations)` in `@approval-tests/approvals/lib/Providers/Jest/CombinationApprovals` returns `Promise<void>`.
+Each variation array supplies values for the corresponding callback parameter. The callback can return a value or a Promise.
+
+The helper awaits each callback in Cartesian order and verifies the completed `[inputs] => result` rows once. A callback rejection or throw produces an error row and evaluation continues. An empty variation array produces zero rows. With zero variation arrays, the helper calls the callback once with no arguments. Formatting and verification failures reject the returned Promise.
 
 ## Links
 

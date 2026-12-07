@@ -9,6 +9,7 @@
 - [Why use Combinations](#why-use-combinations)
   - [Cartesian product](#cartesian-product)
 - [Steps](#steps)
+- [Async callbacks in Jest](#async-callbacks-in-jest)
 - [See Also](#see-also)<!-- endToc -->
 
 ## Why use Combinations
@@ -50,9 +51,9 @@ test("CombinationsStartingPoint", () => {
 <sup><a href='/test/jest/Providers/CombinationApprovals.test.mts#L139-L149' title='Snippet source file'>snippet source</a> | <a href='#snippet-CombinationsStartingPoint' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
-2. Modify each input container for your chosen values.
-3. Make sure each input type can be converted to a string (See [Tips for Designing Strings](https://approvaltestscpp.readthedocs.io/en/latest/generated_docs/explanations/TipsForDesigningStrings.html))
-4. Run it, and make sure that you have your inputs wired up correctly.
+1. Modify each input container for your chosen values.
+1. Make sure each input type can be converted to a string (See [Tips for Designing Strings](https://approvaltestscpp.readthedocs.io/en/latest/generated_docs/explanations/TipsForDesigningStrings.html))
+1. Run it, and make sure that you have your inputs wired up correctly.
 
 If they are wired up correctly, you will see a file that looks like this: it is the left hand side of the file that
 matters at this point: all combinations of your own input values should be listed:
@@ -73,8 +74,30 @@ matters at this point: all combinations of your own input values should be liste
 <sup><a href='/test/jest/Providers/CombinationApprovals.test.documentation_CombinationsStartingPoint.approved.txt#L1-L6' title='Snippet source file'>snippet source</a> | <a href='#snippet-CombinationApprovals.test.documentation_CombinationsStartingPoint.approved.txt' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
-5. Implement the body of your lambda
-6. Run it, and approve the output.
+1. Implement the body of your lambda
+1. Run it, and approve the output.
+
+## Async callbacks in Jest
+
+Import `verifyAllCombinationsAsync` from `@approval-tests/approvals/lib/Providers/Jest/CombinationApprovals`.
+Pass one array of values per callback parameter. Await the call in your test or return its Promise.
+
+<!-- snippet: AsyncCombinationsStartingPoint -->
+
+<a id='snippet-AsyncCombinationsStartingPoint'></a>
+
+```mts
+test("async combinations starter", async () => {
+  await verifyAllCombinationsAsync(
+    async (letter, number) => `${letter.toUpperCase()}${number.toFixed(0)}`,
+    ["a", "b"],
+    [1, 2],
+  );
+});
+```
+
+<sup><a href='/test/jest/Providers/CombinationApprovalsAsync.test.mts#L103-L111' title='Snippet source file'>snippet source</a> | <a href='#snippet-AsyncCombinationsStartingPoint' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 ## See Also
 
