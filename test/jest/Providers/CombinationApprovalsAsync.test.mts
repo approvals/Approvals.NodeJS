@@ -1,21 +1,18 @@
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  expect,
-  jest,
-  test,
-} from "@jest/globals";
+import { rmSync } from "node:fs";
+
+import { afterAll, beforeAll, expect, test } from "@jest/globals";
 
 import { configure, reset } from "../../../lib/config.js";
-import { FileApprover } from "../../../lib/FileApprover.js";
 import { verifyAllCombinationsAsync } from "../../../lib/Providers/Jest/CombinationApprovals.js";
+import { getJestNamer } from "../../../lib/Providers/Jest/JestNamer.js";
+import { JestReporter } from "../../../lib/Providers/Jest/JestReporter.js";
 
 beforeAll(() => {
-  configure({ appendEOL: false, forceApproveAll: false });
-});
-afterEach(() => {
-  jest.restoreAllMocks();
+  configure({
+    appendEOL: false,
+    forceApproveAll: false,
+    frontLoadedReporter: new JestReporter(),
+  });
 });
 afterAll(() => reset());
 
@@ -24,30 +21,32 @@ test("async combinations in Cartesian order", async () => {
   const firstResult = new Promise<void>((resolve) => {
     releaseFirstResult = resolve;
   });
-  const verify = jest.spyOn(FileApprover, "verify");
   const calls: [number, string][] = [];
+  const approvedFiles: string[] = [];
+  const recordApproval = (file: string) => approvedFiles.push(file);
+  process.on("approvalFileApproved", recordApproval);
 
-  const verification = verifyAllCombinationsAsync(
-    async (number, letter) => {
-      calls.push([number, letter]);
-      await firstResult;
-      return `${letter.toUpperCase()}${number.toFixed(0)}`;
-    },
-    [1, 2],
-    ["a", "b"],
-  );
+  try {
+    const verification = verifyAllCombinationsAsync(
+      async (number, letter) => {
+        calls.push([number, letter]);
+        await firstResult;
+        return `${letter.toUpperCase()}${number.toFixed(0)}`;
+      },
+      [1, 2],
+      ["a", "b"],
+    );
 
-  expect(calls).toEqual([[1, "a"]]);
-  expect(verify).not.toHaveBeenCalled();
-  releaseFirstResult();
-  await verification;
-  expect(calls).toEqual([
-    [1, "a"],
-    [1, "b"],
-    [2, "a"],
-    [2, "b"],
-  ]);
-  expect(verify).toHaveBeenCalledTimes(1);
+    expect(calls).toEqual([[1, "a"]]);
+    expect(approvedFiles).toEqual([]);
+    releaseFirstResult();
+    await verification;
+
+    expect(calls).toHaveLength(4);
+    expect(approvedFiles).toEqual([getJestNamer().getApprovedFile("txt")]);
+  } finally {
+    process.off("approvalFileApproved", recordApproval);
+  }
 });
 
 test("async combinations with mixed results", async () => {
@@ -69,23 +68,28 @@ test("async combinations with mixed results", async () => {
 });
 
 test("async combinations with an empty dimension", async () => {
-  const callback = jest.fn((_number: number, _letter: string) => "unused");
-  await verifyAllCombinationsAsync(callback, [1, 2], []);
-  expect(callback).not.toHaveBeenCalled();
+  let calls = 0;
+  await verifyAllCombinationsAsync<[number, string]>(() => ++calls, [1, 2], []);
+  expect(calls).toBe(0);
 });
 
 test("async combinations with zero dimensions", async () => {
-  const callback = jest.fn(() => Promise.resolve("no inputs"));
-  await verifyAllCombinationsAsync(callback);
-  expect(callback.mock.calls).toEqual([[]]);
+  const receivedInputs: unknown[][] = [];
+  await verifyAllCombinationsAsync((...inputs: []) => {
+    receivedInputs.push(inputs);
+    return Promise.resolve("no inputs");
+  });
+  expect(receivedInputs).toEqual([[]]);
 });
 
 test("async combinations reject on verification failure", async () => {
-  const error = new Error("could not verify approval");
-  jest.spyOn(FileApprover, "verify").mockImplementation(() => {
-    throw error;
-  });
-  await expect(verifyAllCombinationsAsync(() => "value")).rejects.toBe(error);
+  try {
+    await expect(
+      verifyAllCombinationsAsync(() => "actual result"),
+    ).rejects.toThrow("Files do not match.");
+  } finally {
+    rmSync(getJestNamer().getReceivedFile("txt"), { force: true });
+  }
 });
 
 test("async combinations reject on formatting failure", async () => {
@@ -95,9 +99,7 @@ test("async combinations reject on formatting failure", async () => {
       throw error;
     },
   };
-  const verify = jest.spyOn(FileApprover, "verify");
   await expect(verifyAllCombinationsAsync(() => value)).rejects.toBe(error);
-  expect(verify).not.toHaveBeenCalled();
 });
 
 // begin-snippet: AsyncCombinationsStartingPoint

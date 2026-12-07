@@ -96,7 +96,7 @@ test("async combinations starter", async () => {
 });
 ```
 
-<sup><a href='/test/jest/Providers/CombinationApprovalsAsync.test.mts#L103-L111' title='Snippet source file'>snippet source</a> | <a href='#snippet-AsyncCombinationsStartingPoint' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/test/jest/Providers/CombinationApprovalsAsync.test.mts#L105-L113' title='Snippet source file'>snippet source</a> | <a href='#snippet-AsyncCombinationsStartingPoint' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## See Also
