@@ -66,18 +66,19 @@ function generateParameterCombinations<T extends any[]>(
   return parameterCombinations;
 }
 
+function formatCombinationRow(
+  inputs: readonly unknown[],
+  result: unknown,
+): string {
+  return `[${inputs}] => ${result}\n`;
+}
+
 function print<T extends any[]>(func: Printer<T>, parameters: T) {
   let output;
   try {
     output = func(...parameters);
   } catch (e) {
     output = `${e}`;
-  }
-  function formatCombinationRow(
-    inputs: readonly unknown[],
-    result: unknown,
-  ): string {
-    return `[${inputs}] => ${result}\n`;
   }
 
   return formatCombinationRow(parameters, output);
