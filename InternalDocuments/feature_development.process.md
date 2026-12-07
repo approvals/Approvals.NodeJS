@@ -12,6 +12,7 @@ See the [commit notation](commit_notation.md) for the allowed risk and intention
    - Let the tests drive the design. Add seams that let you test the relevant logic directly.
    - Run `./quick_check.sh` after each refactoring step and `./build_and_test.sh` before submitting the feature.
    - Commit in small, passing steps.
+   - Apply [Unit test guidelines](./unit_test_style.md) to the tests.
 
 1. **User docs**
    - Add a how-to in `docs/how_tos/` and a reference page in `docs/reference/` if needed.
