@@ -7,9 +7,16 @@ description: Start the AI Attention Dashboard, or do nothing if it is already ru
 
 ## Main agent
 
-1. Start a dashboard subagent on a small, fast model before running any dashboard commands. Reuse the dashboard subagent if one already exists.
+### Initialise
+
+1. Start a dashboard subagent on a small dedicated fast model before running any dashboard commands. Reuse the dashboard subagent if one already exists.
 1. Give it the repository directory and your current task state. Ask it to follow the startup steps below and report when the page is updated.
 1. Tell it when your task state changes so it can update the page. When idle, wait for the next message.
+
+### For each command
+
+1. Before you do anything update the subagent on what you are about to do.
+2. After you are done, update it again.
 
 ## Dashboard subagent
 
