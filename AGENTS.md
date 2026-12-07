@@ -48,3 +48,8 @@ See `InternalDocuments/commit_notation.md` for the notation.
 Setup: `InternalDocuments/habit-hooks.md`. Run `tools/run-habit-hooks.sh` for smell checks.
 When a sweep is requested, follow `InternalDocuments/processes/habit-hooks.process.md`.
 After each refactoring step run `./quick_check.sh` (see `InternalDocuments/QuickCheck.md`).
+
+## Definitions
+
+1. **Iron Law** Iron Laws are always to be followed and never to be broken.
+2. **Golden Rule** should be followed if possible, there are exceptions, if it is present, it should be brought up to the user.
