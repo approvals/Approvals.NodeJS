@@ -73,5 +73,12 @@ function print<T extends any[]>(func: Printer<T>, parameters: T) {
   } catch (e) {
     output = `${e}`;
   }
-  return `[${parameters}] => ${output}\n`;
+  function formatCombinationRow(
+    inputs: readonly unknown[],
+    result: unknown,
+  ): string {
+    return `[${inputs}] => ${result}\n`;
+  }
+
+  return formatCombinationRow(parameters, output);
 }
