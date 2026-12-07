@@ -1,4 +1,7 @@
-import { printCombinations } from "../../Utilities/Printers";
+import {
+  printCombinations,
+  printCombinationsAsync,
+} from "../../Utilities/Printers";
 
 import { verify } from "./JestApprovals";
 
@@ -12,6 +15,13 @@ export function verifyAllCombinations<T extends any[]>(
   ...variations: VariationsForEachParameter<T>
 ): void {
   verify(printCombinations(func, ...variations));
+}
+
+export async function verifyAllCombinationsAsync<T extends any[]>(
+  func: Printer<T>,
+  ...variations: VariationsForEachParameter<T>
+): Promise<void> {
+  verify(await printCombinationsAsync(func, ...variations));
 }
 
 export function verifyAllCombinations1<T1>(

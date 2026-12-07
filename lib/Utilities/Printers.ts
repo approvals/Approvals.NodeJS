@@ -42,6 +42,26 @@ export function printCombinations<T extends any[]>(
   return text;
 }
 
+export async function printCombinationsAsync<T extends any[]>(
+  func: Printer<T>,
+  ...variations: VariationsForEachParameter<T>
+): Promise<string> {
+  const parameterCombinations = generateParameterCombinations(variations);
+
+  let text = "";
+  for (const parameters of parameterCombinations) {
+    let output: unknown;
+    try {
+      output = await func(...parameters);
+    } catch (error) {
+      output = `${error}`;
+    }
+    text += formatCombinationRow(parameters, output);
+  }
+
+  return text;
+}
+
 function generateParameterCombinations<T extends any[]>(
   variations: VariationsForEachParameter<T>,
   parameterCombinations: T[] = [],

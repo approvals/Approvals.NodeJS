@@ -1,0 +1,4 @@
+[plain] => plain value
+[rejected] => Error: rejected result
+[thrown] => Error: thrown result
+[fulfilled] => resolved value
