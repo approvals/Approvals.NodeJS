@@ -1,6 +1,6 @@
 import { rmSync } from "node:fs";
 
-import { afterAll, beforeAll, expect, test } from "@jest/globals";
+import { afterAll, beforeAll, describe, expect, test } from "@jest/globals";
 
 import { configure, reset } from "../../../lib/config.js";
 import { verifyAllCombinationsAsync } from "../../../lib/Providers/Jest/CombinationApprovals.js";
@@ -15,6 +15,134 @@ beforeAll(() => {
   });
 });
 afterAll(() => reset());
+
+describe("Combinations", () => {
+  test("verify1", async () => {
+    async function binarySquare(i: number) {
+      if (i === 2) {
+        throw new Error("There is no 2");
+      }
+      return i;
+    }
+
+    const numbers = [0, 1, 2];
+    await verifyAllCombinationsAsync(binarySquare, numbers);
+  });
+
+  test("verify2", async () => {
+    const numbers = [0, 1, 2];
+    await verifyAllCombinationsAsync(async (a, b) => a + b, numbers, numbers);
+  });
+
+  test("verify3", async () => {
+    const numbers = [3, 4];
+    await verifyAllCombinationsAsync(
+      async (a, b, c) => a * b * c,
+      numbers,
+      numbers,
+      numbers,
+    );
+  });
+
+  test("verify4", async () => {
+    const numbers = [3, 4];
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d) => String(a) + b + c + d,
+      numbers,
+      numbers,
+      numbers,
+      numbers,
+    );
+  });
+
+  test("verify5", async () => {
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d, e) => e + d + c + b + a,
+      ["a", "b"],
+      ["a", "b"],
+      ["c", "d"],
+      ["e", "f"],
+      ["g", "h", "i"],
+    );
+  });
+
+  test("verify6", async () => {
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d, e, f) => "#" + a + " " + f + e + d + c + b,
+      [1, 2],
+      ["a", "b"],
+      ["c", "d"],
+      ["e", "f"],
+      ["i", "j"],
+      ["g", "h"],
+    );
+  });
+
+  test("verify7", async () => {
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d, e, f, g) => a + b + c + d + e + f + g,
+      [1, 2],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+    );
+  });
+
+  test("verify8", async () => {
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d, e, f, g, h) => a + b + c + d + e + f + g + h,
+      [1, 2],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [8, 7],
+    );
+  });
+
+  test("verify9", async () => {
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d, e, f, g, h, i) =>
+        String(a) + b + c + d + e + f + g + h + i,
+      [1, 2],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [2, 3],
+      [8, 7],
+      [9, 8],
+    );
+  });
+
+  test("verify15", async () => {
+    await verifyAllCombinationsAsync(
+      async (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o) =>
+        String(a) + b + c + d + e + f + g + h + i + j + k + l + m + n + o,
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [5, 6],
+      [7, 8],
+      [9, 0],
+      [1, 2],
+      [3, 4],
+      [5, 6],
+      [7, 8],
+      [9, 0],
+      [1, 2],
+      [3, 4],
+      [5, 6],
+      [7, 8],
+    );
+  });
+});
 
 test("async combinations in Cartesian order", async () => {
   let releaseFirstResult!: () => void;
