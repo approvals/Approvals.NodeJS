@@ -1,0 +1,4 @@
+[1] => resolved
+[2] => Error: rejected
+[3] => Error: thrown
+[4] => 4

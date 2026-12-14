@@ -4,4 +4,3 @@ functions missing async counterparts
 [0] => lib/Approvals.ts verifyAsJSONAndScrub
 [1] => lib/Approvals.ts verifyWithControl
 [2] => lib/FileApprover.ts verify
-[3] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations1
