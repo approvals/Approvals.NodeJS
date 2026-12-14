@@ -147,3 +147,116 @@ describe("FileApprover", function () {
     });
   });
 });
+
+describe("FileApprover.verifyAsync", function () {
+  const namer = new Namer(
+    testDirectory,
+    "FileApprover.should_verify_two_files_match",
+  );
+  const config = { appendEOL: false };
+  const writer = new StringWriter(config, "BYE");
+  const received = namer.getReceivedFile(writer.getFileExtension());
+
+  afterEach(() => fs.rmSync(received, { force: true }));
+
+  it("removes a matching file without loading reporters", async function () {
+    const matching = new StringWriter(config, "HELLO!");
+    await FileApprover.verifyAsync(namer, matching, () =>
+      assert.fail("factory called"),
+    );
+    assert.ok(!fs.existsSync(received));
+  });
+
+  it("waits for reporters and uses the first compatible one once", async function () {
+    const events: string[] = [];
+    const reporter: Reporter = {
+      name: "record",
+      canReportOn: (file) => file === received,
+      report: (approved, actual, options) => {
+        assert.strictEqual(
+          approved,
+          namer.getApprovedFile(writer.getFileExtension()),
+        );
+        assert.strictEqual(actual, received);
+        assert.strictEqual(options, config);
+        events.push("reported");
+      },
+    };
+    const verification = FileApprover.verifyAsync(
+      namer,
+      writer,
+      async () => {
+        events.push("loading");
+        await new Promise<void>((resolve) => setImmediate(resolve));
+        events.push("loaded");
+        return [
+          {
+            ...reporter,
+            canReportOn: () => false,
+            report: () => assert.fail(),
+          },
+          reporter,
+          new FailingReporter(),
+        ];
+      },
+      config,
+    );
+    assert.deepStrictEqual(events, ["loading"]);
+    await assert.rejects(verification, /Files do not match/);
+    assert.deepStrictEqual(events, ["loading", "loaded", "reported"]);
+  });
+
+  it("loads a reporter for a missing approval", async function () {
+    const missing = new Namer(testDirectory, "FileApproverTests.missing");
+    // begin-snippet: file_approver_verify_async
+    async function verifyFile(fileNamer: Namer, fileWriter: StringWriter) {
+      await FileApprover.verifyAsync(fileNamer, fileWriter, async () => {
+        const { ReporterFactory } =
+          await import("../../lib/Reporting/ReporterFactory.js");
+        return [ReporterFactory.loadReporter("DoNothing")];
+      });
+    }
+    // end-snippet
+    try {
+      await assert.rejects(
+        verifyFile(missing, writer),
+        /Approved file does not exist/,
+      );
+    } finally {
+      fs.rmSync(missing.getReceivedFile(writer.getFileExtension()), {
+        force: true,
+      });
+    }
+  });
+
+  it("preserves factory throws and rejections", async function () {
+    const error = new Error("loading failed");
+    for (const factory of [
+      () => {
+        throw error;
+      },
+      () => Promise.reject(error),
+    ]) {
+      await assert.rejects(
+        FileApprover.verifyAsync(namer, writer, factory),
+        (reason) => reason === error,
+      );
+    }
+  });
+
+  it("rejects if no reporter is compatible", async function () {
+    await assert.rejects(
+      FileApprover.verifyAsync(namer, writer, () => []),
+      /No compatible reporter/,
+    );
+  });
+
+  it("includes the comparison failure when a reporter throws", async function () {
+    await assert.rejects(
+      FileApprover.verifyAsync(namer, writer, async () => [
+        new FailingReporter(),
+      ]),
+      /ShouldFailCustomReporter.*\nFiles do not match/,
+    );
+  });
+});
