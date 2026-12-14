@@ -58,6 +58,13 @@ export function verifyAllCombinations4<T1, T2, T3, T4>(
   verifyAllCombinations(func, params1, params2, params3, params4);
 }
 
+export function verifyAllCombinations4Async<T1, T2, T3, T4>(
+  func: Printer<[T1, T2, T3, T4]>,
+  ...variations: [T1[], T2[], T3[], T4[]]
+): Promise<void> {
+  return verifyAllCombinationsAsync(func, ...variations);
+}
+
 export function verifyAllCombinations5<T1, T2, T3, T4, T5>(
   func: (t1: T1, t2: T2, t3: T3, t4: T4, t5: T5) => any,
   params1: T1[],

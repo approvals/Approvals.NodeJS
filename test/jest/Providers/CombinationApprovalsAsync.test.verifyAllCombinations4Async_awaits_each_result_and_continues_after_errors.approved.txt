@@ -1,0 +1,4 @@
+[1,2,3,4] => resolved
+[2,2,3,4] => Error: rejected
+[3,2,3,4] => Error: thrown
+[4,2,3,4] => 4 + 2 + 3 + 4
