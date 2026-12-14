@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, test } from "@jest/globals";
 
 import { configure, reset } from "../../../lib/config.js";
 import {
+  verifyAllCombinations7Async,
   verifyAllCombinations8Async,
   verifyAllCombinations9Async,
   verifyAllCombinationsAsync,
@@ -353,6 +354,34 @@ test("sum eight inputs", async () => {
     [6],
     [7],
     [8],
+  );
+});
+// end-snippet
+
+checkNumberedCombinations("verifyAllCombinations7Async", (callback) =>
+  verifyAllCombinations7Async(
+    callback,
+    [1, 2, 3, 4],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6],
+    [7],
+  ),
+);
+
+// begin-snippet: JestCombinations7Async
+test("sum seven inputs", async () => {
+  await verifyAllCombinations7Async(
+    async (...values) => values.reduce((sum, value) => sum + value, 0),
+    [1, 2],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6],
+    [7],
   );
 });
 // end-snippet
