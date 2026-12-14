@@ -290,6 +290,56 @@ it("should use a multiple reporters", function () {
 
 <!-- snippet: default_config -->
 <a id='snippet-default_config'></a>
+```html
+exports.defaultConfig = {
+    reporters: [
+        "BeyondCompare",
+        "diffmerge",
+        "p4merge",
+        "tortoisemerge",
+        "nodediff",
+        "opendiff",
+        "gitdiff",
+    ],
+    normalizeLineEndingsTo: false,
+    failOnLineEndingDifferences: false,
+    appendEOL: true,
+    EOL: os_1.default.EOL,
+    errorOnStaleApprovedFiles: true,
+    shouldIgnoreStaleApprovedFile: <span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >false,</span>
+    stripBOM: false,
+    forceApproveAll: false,
+    blockUntilReporterExits: false,
+    maxLaunches: 10,
+};
+```
+<sup><a href='/coverage/lib/config.js.html#L235-L257' title='Snippet source file'>snippet source</a> | <a href='#snippet-default_config' title='Start of snippet'>anchor</a></sup>
+<a id='snippet-default_config-1'></a>
+```js
+exports.defaultConfig = {
+    reporters: [
+        "BeyondCompare",
+        "diffmerge",
+        "p4merge",
+        "tortoisemerge",
+        "nodediff",
+        "opendiff",
+        "gitdiff",
+    ],
+    normalizeLineEndingsTo: false,
+    failOnLineEndingDifferences: false,
+    appendEOL: true,
+    EOL: os_1.default.EOL,
+    errorOnStaleApprovedFiles: true,
+    shouldIgnoreStaleApprovedFile: () => false,
+    stripBOM: false,
+    forceApproveAll: false,
+    blockUntilReporterExits: false,
+    maxLaunches: 10,
+};
+```
+<sup><a href='/lib/config.js#L18-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-default_config-1' title='Start of snippet'>anchor</a></sup>
+<a id='snippet-default_config-2'></a>
 ```ts
 export const defaultConfig: Config = {
   reporters: [
@@ -313,7 +363,7 @@ export const defaultConfig: Config = {
   maxLaunches: 10,
 };
 ```
-<sup><a href='/lib/config.ts#L28-L50' title='Snippet source file'>snippet source</a> | <a href='#snippet-default_config' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/lib/config.ts#L28-L50' title='Snippet source file'>snippet source</a> | <a href='#snippet-default_config-2' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <a name="api" />

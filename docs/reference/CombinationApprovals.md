@@ -3,11 +3,10 @@
 # Combinations Approvals
 
 <!-- toc -->
-
 ## Contents
 
-- [Jest async API](#jest-async-api)
-- [Links](#links)<!-- endToc -->
+  * [Jest async API](#jest-async-api)
+  * [Links](#links)<!-- endToc -->
 
 ## Jest async API
 

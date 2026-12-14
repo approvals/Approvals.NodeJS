@@ -10,7 +10,7 @@ import { verifySimpleLoggerAsync } from "@approval-tests/approvals/lib/Utilities
 ```
 
 <!-- snippet: verify_simple_logger_async -->
-
+<a id='snippet-verify_simple_logger_async'></a>
 ```mts
 verifySimpleLoggerAsync("loading a message", async () => {
   SimpleLogger.message("Loading");
@@ -18,7 +18,7 @@ verifySimpleLoggerAsync("loading a message", async () => {
   SimpleLogger.message(message);
 });
 ```
-
+<sup><a href='/test/jest/Utilities/Logger/SimpleLogger.test.mts#L41-L47' title='Snippet source file'>snippet source</a> | <a href='#snippet-verify_simple_logger_async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The approved file contains both messages in order.
