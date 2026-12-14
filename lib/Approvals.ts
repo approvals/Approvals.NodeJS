@@ -17,7 +17,7 @@ import {
 } from "./config";
 import { Namer } from "./Core/Namer";
 import { Writer } from "./Core/Writer";
-import { FileApprover } from "./FileApprover";
+import { AsyncReporterLoader, FileApprover } from "./FileApprover";
 import { FinalMessages } from "./FinalMessages";
 import { ManualNamer } from "./ManualNamer";
 import { postRunCleanup } from "./postRunCleanup";
@@ -322,13 +322,24 @@ export function verifyWithControl(
 ) {
   const newOptions = getConfigFor(optionsOverride);
 
-  const loader =
-    (reporterFactory as ReporterLoader) ||
-    function () {
-      return withFrontLoadedReporter(newOptions, [
-        ReporterFactory.loadReporter(newOptions.reporters),
-      ]);
-    };
-
+  const loader = reporterFactory || configuredReporters(newOptions);
   FileApprover.verify(namer, writer, loader, newOptions);
+}
+
+export async function verifyWithControlAsync(
+  namer: Namer,
+  writer: Writer,
+  reporterFactory?: AsyncReporterLoader | null,
+  optionsOverride?: Partial<Config>,
+): Promise<void> {
+  const options = getConfigFor(optionsOverride);
+  const loader = reporterFactory || configuredReporters(options);
+  await FileApprover.verifyAsync(namer, writer, loader, options);
+}
+
+function configuredReporters(options: Config): ReporterLoader {
+  return () =>
+    withFrontLoadedReporter(options, [
+      ReporterFactory.loadReporter(options.reporters),
+    ]);
 }

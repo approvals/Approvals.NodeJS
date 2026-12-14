@@ -2,4 +2,3 @@ functions missing async counterparts
 
 
 [0] => lib/Approvals.ts verifyAsJSONAndScrub
-[1] => lib/Approvals.ts verifyWithControl
