@@ -10,6 +10,7 @@
   - [Cartesian product](#cartesian-product)
 - [Steps](#steps)
 - [Async callbacks in Jest](#async-callbacks-in-jest)
+  - [Numbered helpers](#numbered-helpers)
 - [See Also](#see-also)<!-- endToc -->
 
 ## Why use Combinations
@@ -98,6 +99,13 @@ test("async combinations starter", async () => {
 
 <sup><a href='/test/jest/Providers/CombinationApprovalsAsync.test.mts#L233-L241' title='Snippet source file'>snippet source</a> | <a href='#snippet-AsyncCombinationsStartingPoint' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
+
+### Numbered helpers
+
+When migrating a numbered Jest test, append `Async` to the helper name and await the call.
+The number specifies how many input arrays to supply.
+
+<!-- snippet: JestCombinations9Async -->
 
 ## See Also
 
