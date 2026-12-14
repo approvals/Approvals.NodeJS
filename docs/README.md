@@ -6,6 +6,7 @@
 
 - [How to Configure Reporters with Options](how_tos/ConfigureReportersWithOptions.md)
 - [How to Test Combinations of Parameters](how_tos/TestCombinationOfParameters.md)
+- [How to verify async logs in Jest](how_tos/VerifyAsyncLogs.md)
 
 ## Explanations
 
@@ -14,6 +15,7 @@
 - [Combinations Approvals](reference/CombinationApprovals.md)
 - [Options](reference/Options.md)
 - [Reporters](reference/Reporters.md)
+- [SimpleLogger approvals in Jest](reference/SimpleLogger.md)
 
 ---
 
