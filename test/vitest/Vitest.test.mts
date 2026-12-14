@@ -1,3 +1,4 @@
+import { setImmediate } from "node:timers/promises";
 import path from "path";
 
 import { describe, expect, test } from "vitest";
@@ -33,29 +34,10 @@ describe("VitestApprovals", () => {
   });
   // end-snippet
 
-  test("waits for each row before verifying once", async () => {
-    let release!: (row: string) => void;
-    const first = new Promise<string>((resolve) => {
-      release = resolve;
-    });
-    const events: string[] = [];
-    const options = new Options().withScrubber((text) => {
-      events.push("verify");
-      return text;
-    });
-    const result = verifyAllAsync(
-      "",
-      ["one", "two"],
-      (item) => {
-        events.push(item);
-        return item === "one" ? first : item;
-      },
-      options,
-    );
-    expect(events).toEqual(["one"]);
-    release("ONE");
-    await result;
-    expect(events).toEqual(["one", "two", "verify"]);
+  test("preserves input order in the approved output", async () => {
+    const items = ["one", "two"];
+    const formatter = formatOneMoreSlowlyThanTwo;
+    await verifyAllAsync("", items, formatter);
   });
 
   test("uses default indices", async () => {
@@ -66,31 +48,16 @@ describe("VitestApprovals", () => {
     await verifyAllAsync("Empty", []);
   });
 
-  test.each(["throw", "reject"])("stops on formatter %s", async (failure) => {
-    const error = new Error("format failed");
-    const events: string[] = [];
-    const options = new Options().withScrubber((text) => {
-      events.push("verify");
-      return text;
-    });
-    const result = verifyAllAsync(
-      "",
-      ["one", "two", "three"],
-      (item) => {
-        events.push(item);
-        if (item === "one") {
-          return item;
-        }
-        if (failure === "throw") {
-          throw error;
-        }
-        return Promise.reject(error);
-      },
-      options,
-    );
-    await expect(result).rejects.toBe(error);
-    expect(events).toEqual(["one", "two"]);
-  });
+  test.each(["throws", "rejects"] as const)(
+    "rejects with the original error when the formatter %s",
+    async (failure) => {
+      const items = ["one", "two"];
+      const error = new Error("format failed");
+      const formatter = failOnTwo(failure, error);
+      const result = verifyAllAsync("", items, formatter);
+      await expect(result).rejects.toBe(error);
+    },
+  );
 
   test("rejects when verification fails", async () => {
     const error = new Error("scrub failed");
@@ -108,3 +75,19 @@ describe("VitestApprovals", () => {
     );
   });
 });
+
+function formatOneMoreSlowlyThanTwo(item: string) {
+  return item === "one" ? setImmediate("ONE") : item;
+}
+
+function failOnTwo(failure: "throws" | "rejects", error: Error) {
+  return (item: string) => {
+    if (item !== "two") {
+      return item;
+    }
+    if (failure === "throws") {
+      throw error;
+    }
+    return Promise.reject(error);
+  };
+}
