@@ -105,6 +105,8 @@ test("async combinations starter", async () => {
 When migrating a numbered Jest test, append `Async` to the helper name and await the call.
 The number specifies how many input arrays to supply.
 
+<!-- snippet: JestCombinations3Async -->
+
 <!-- snippet: JestCombinations4Async -->
 
 <!-- snippet: JestCombinations5Async -->
