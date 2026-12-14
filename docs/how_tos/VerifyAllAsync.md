@@ -1,7 +1,34 @@
-# How to approve a list with an async formatter in Vitest
+# How to approve a list with an async formatter in Mocha and Vitest
 
 Import `verifyAllAsync` and await it inside your test. Return the complete text
 for each row, including any labels you want in the approved file.
+
+## Mocha
+
+Set the approval file name from the Mocha context before each test.
+
+```ts
+import { setNamer, verifyAllAsync } from "@approval-tests/approvals/lib/Providers/Mocha/MochaApprovals.js";
+
+beforeEach(function () {
+  setNamer(this);
+});
+```
+
+<!-- snippet: mocha_verify_all_async -->
+
+```mts
+it("approves squares", async function () {
+  await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
+    const square = await Promise.resolve(n * n);
+    return `${n} => ${square}`;
+  });
+});
+```
+
+<!-- endSnippet -->
+
+## Vitest
 
 ```ts
 import { test } from "vitest";
@@ -20,6 +47,8 @@ test("verifyAllAsync", async () => {
 ```
 
 <!-- endSnippet -->
+
+## Output and errors
 
 The approved file contains the rows in input order.
 
