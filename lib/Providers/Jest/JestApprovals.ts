@@ -1,7 +1,11 @@
 import { getConfig, verifyWithControl } from "../../Approvals";
 import { Options } from "../../Core/Options";
 import { StringWriter } from "../../StringWriter";
-import { printArray, printJson } from "../../Utilities/Printers";
+import {
+  printArray,
+  printArrayAsync,
+  printJson,
+} from "../../Utilities/Printers";
 import { isFrameworkAvailable } from "../OptionalFramework";
 
 import { getJestNamer } from "./JestNamer";
@@ -38,4 +42,16 @@ export function verifyAll<T>(
 ): void {
   const text = printArray(header, list, formatter);
   verify(text, options);
+}
+
+export async function verifyAllAsync<T>(
+  header: string,
+  list: T[],
+  formatter?: (element: T) => string | Promise<string>,
+  options?: Options,
+): Promise<void> {
+  if (!formatter) {
+    return verifyAll(header, list, undefined, options);
+  }
+  verify(await printArrayAsync(header, list, formatter), options);
 }
