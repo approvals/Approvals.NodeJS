@@ -8,6 +8,7 @@
 
 - [Why Configure Reporters](#why-configure-reporters)
 - [How to Select a Reporter](#how-to-select-a-reporter)
+- [Load reporters asynchronously](#load-reporters-asynchronously)
 - [See Also](#see-also)<!-- endToc -->
 
 ## Why Configure Reporters
@@ -39,6 +40,31 @@ verify("Hello", options);
 <!-- endSnippet -->
 
 **Note** when passing in multiple reporters, it will use the first one that works on your system.
+
+## Load reporters asynchronously
+
+When you supply your own namer and writer, import `* as FileApprover` from
+`@approval-tests/approvals/lib/FileApprover.js` and await `verifyAsync`.
+The factory runs only for a missing approval or mismatched files. File I/O
+remains synchronous. Even with the silent `DoNothing` reporter, a failed
+comparison rejects the returned promise.
+
+This test uses a relative import. In your project, use
+`@approval-tests/approvals/lib/Reporting/ReporterFactory.js` for the dynamic import.
+
+<!-- snippet: file_approver_verify_async -->
+
+```mts
+async function verifyFile(fileNamer: Namer, fileWriter: StringWriter) {
+  await FileApprover.verifyAsync(fileNamer, fileWriter, async () => {
+    const { ReporterFactory } =
+      await import("../../lib/Reporting/ReporterFactory.js");
+    return [ReporterFactory.loadReporter("DoNothing")];
+  });
+}
+```
+
+<!-- endSnippet -->
 
 ## See Also
 
