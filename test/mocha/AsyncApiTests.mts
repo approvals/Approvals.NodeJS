@@ -2,7 +2,10 @@ import path from "path";
 
 import ts from "typescript";
 
-import { setNamer, verify } from "../../lib/Providers/Mocha/MochaApprovals.js";
+import {
+  setNamer,
+  verifyAll,
+} from "../../lib/Providers/Mocha/MochaApprovals.js";
 
 describe("Async API", function () {
   beforeEach(function () {
@@ -55,6 +58,9 @@ describe("Async API", function () {
         );
     }
 
-    verify(files.flatMap(missingAsyncFunctions).sort().join("\n"));
+    verifyAll(
+      "functions missing async counterparts",
+      files.flatMap(missingAsyncFunctions).sort(),
+    );
   });
 });

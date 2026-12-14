@@ -1,16 +1,19 @@
-lib/Approvals.ts verifyAsJSONAndScrub
-lib/Approvals.ts verifyWithControl
-lib/FileApprover.ts verify
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations1
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations2
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations3
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations4
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations5
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations6
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations7
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations8
-lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations9
-lib/Providers/Jest/JestApprovals.ts verifyAll
-lib/Providers/Mocha/MochaApprovals.ts verifyAll
-lib/Providers/Vitest/VitestApprovals.ts verifyAll
-lib/Utilities/Logger/SimpleLoggerApprovals.ts verifySimpleLogger
+functions missing async counterparts
+
+
+[0] => lib/Approvals.ts verifyAsJSONAndScrub
+[1] => lib/Approvals.ts verifyWithControl
+[2] => lib/FileApprover.ts verify
+[3] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations1
+[4] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations2
+[5] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations3
+[6] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations4
+[7] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations5
+[8] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations6
+[9] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations7
+[10] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations8
+[11] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations9
+[12] => lib/Providers/Jest/JestApprovals.ts verifyAll
+[13] => lib/Providers/Mocha/MochaApprovals.ts verifyAll
+[14] => lib/Providers/Vitest/VitestApprovals.ts verifyAll
+[15] => lib/Utilities/Logger/SimpleLoggerApprovals.ts verifySimpleLogger
