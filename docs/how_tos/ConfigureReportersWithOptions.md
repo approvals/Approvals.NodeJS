@@ -66,6 +66,27 @@ async function verifyFile(fileNamer: Namer, fileWriter: StringWriter) {
 
 <!-- endSnippet -->
 
+### Use the Approvals configuration
+
+Import `verifyWithControlAsync` from `@approval-tests/approvals` to merge
+your overrides with the current configuration. Here, `loadReporters` is a
+function returning a reporter array or a promise for one. It runs only if the
+comparison fails. To use the configured reporters, including the front-loaded
+reporter, omit the factory or pass `null` in its place.
+
+<!-- snippet: verify_with_control_async -->
+
+```mts
+async function verifyFile(fileNamer: Namer, fileWriter: StringWriter) {
+  await verifyWithControlAsync(fileNamer, fileWriter, loadReporters, {
+    forceApproveAll: false,
+    maxLaunches: 42,
+  });
+}
+```
+
+<!-- endSnippet -->
+
 ## See Also
 
 - [Available Reporters](https://github.com/approvals/Approvals.NodeJS#built-in-reporters)
