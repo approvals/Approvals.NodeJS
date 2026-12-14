@@ -39,3 +39,19 @@ export function verifyAll<T>(
   const text = printArray(header, list, formatter);
   verify(text, options);
 }
+
+export async function verifyAllAsync<T>(
+  header: string,
+  list: T[],
+  formatter?: (element: T) => string | Promise<string>,
+  options?: Options,
+): Promise<void> {
+  if (!formatter) {
+    return verifyAll(header, list, undefined, options);
+  }
+  const rows: string[] = [];
+  for (const item of list) {
+    rows.push(await formatter(item));
+  }
+  verifyAll(header, rows, (row) => row, options);
+}

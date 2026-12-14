@@ -15,4 +15,3 @@ functions missing async counterparts
 [11] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations9
 [12] => lib/Providers/Jest/JestApprovals.ts verifyAll
 [13] => lib/Providers/Mocha/MochaApprovals.ts verifyAll
-[14] => lib/Providers/Vitest/VitestApprovals.ts verifyAll
