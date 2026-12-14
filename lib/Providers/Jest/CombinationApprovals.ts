@@ -135,6 +135,13 @@ export function verifyAllCombinations8<T1, T2, T3, T4, T5, T6, T7, T8>(
   );
 }
 
+export function verifyAllCombinations8Async<T1, T2, T3, T4, T5, T6, T7, T8>(
+  func: Printer<[T1, T2, T3, T4, T5, T6, T7, T8]>,
+  ...variations: [T1[], T2[], T3[], T4[], T5[], T6[], T7[], T8[]]
+): Promise<void> {
+  return verifyAllCombinationsAsync(func, ...variations);
+}
+
 export function verifyAllCombinations9<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
   func: (
     t1: T1,
