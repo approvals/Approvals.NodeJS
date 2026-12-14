@@ -3,7 +3,10 @@ import { rmSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, test } from "@jest/globals";
 
 import { configure, reset } from "../../../lib/config.js";
-import { verifyAllCombinationsAsync } from "../../../lib/Providers/Jest/CombinationApprovals.js";
+import {
+  verifyAllCombinations9Async,
+  verifyAllCombinationsAsync,
+} from "../../../lib/Providers/Jest/CombinationApprovals.js";
 import { getJestNamer } from "../../../lib/Providers/Jest/JestNamer.js";
 import { JestReporter } from "../../../lib/Providers/Jest/JestReporter.js";
 
@@ -236,6 +239,89 @@ test("async combinations starter", async () => {
     async (letter, number) => `${letter.toUpperCase()}${number.toFixed(0)}`,
     ["a", "b"],
     [1, 2],
+  );
+});
+// end-snippet
+
+function checkNumberedCombinations(
+  name: string,
+  verifyRows: (callback: (...inputs: number[]) => unknown) => Promise<void>,
+) {
+  describe(name, () => {
+    test("awaits each result and continues after errors", async () => {
+      let release!: (value: string) => void;
+      const first = new Promise<string>((resolve) => {
+        release = resolve;
+      });
+      const calls: number[][] = [];
+      const approvals: string[] = [];
+      const record = (file: string) => approvals.push(file);
+      process.on("approvalFileApproved", record);
+      try {
+        const verification = verifyRows((...inputs) => {
+          calls.push(inputs);
+          switch (inputs[0]) {
+            case 1:
+              return first;
+            case 2:
+              return Promise.reject(new Error("rejected"));
+            case 3:
+              throw new Error("thrown");
+            default:
+              return inputs.join(" + ");
+          }
+        });
+        expect(calls).toHaveLength(1);
+        expect(approvals).toEqual([]);
+        release("resolved");
+        await verification;
+        expect(calls).toHaveLength(4);
+        expect(approvals).toEqual([getJestNamer().getApprovedFile("txt")]);
+      } finally {
+        process.off("approvalFileApproved", record);
+      }
+    });
+
+    test("rejects on verification failure", async () => {
+      try {
+        await expect(verifyRows(() => "actual")).rejects.toThrow(
+          "Files do not match.",
+        );
+      } finally {
+        rmSync(getJestNamer().getReceivedFile("txt"), { force: true });
+      }
+    });
+  });
+}
+
+checkNumberedCombinations("verifyAllCombinations9Async", (callback) =>
+  verifyAllCombinations9Async(
+    callback,
+    [1, 2, 3, 4],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6],
+    [7],
+    [8],
+    [9],
+  ),
+);
+
+// begin-snippet: JestCombinations9Async
+test("sum nine inputs", async () => {
+  await verifyAllCombinations9Async(
+    async (...values) => values.reduce((sum, value) => sum + value, 0),
+    [1, 2],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6],
+    [7],
+    [8],
+    [9],
   );
 });
 // end-snippet

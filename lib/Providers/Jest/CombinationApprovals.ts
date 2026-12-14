@@ -170,3 +170,10 @@ export function verifyAllCombinations9<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
     params9,
   );
 }
+
+export function verifyAllCombinations9Async<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+  func: Printer<[T1, T2, T3, T4, T5, T6, T7, T8, T9]>,
+  ...variations: [T1[], T2[], T3[], T4[], T5[], T6[], T7[], T8[], T9[]]
+): Promise<void> {
+  return verifyAllCombinationsAsync(func, ...variations);
+}

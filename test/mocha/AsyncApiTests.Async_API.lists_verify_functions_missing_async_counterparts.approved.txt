@@ -12,4 +12,3 @@ functions missing async counterparts
 [8] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations6
 [9] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations7
 [10] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations8
-[11] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations9
