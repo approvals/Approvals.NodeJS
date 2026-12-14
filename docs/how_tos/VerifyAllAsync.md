@@ -1,4 +1,4 @@
-# How to approve a list with an async formatter in Mocha and Vitest
+# How to approve a list with an async formatter in Mocha, Jest, and Vitest
 
 Import `verifyAllAsync` and await it inside your test. Return the complete text
 for each row, including any labels you want in the approved file.
@@ -19,6 +19,26 @@ beforeEach(function () {
 
 ```mts
 it("approves squares", async function () {
+  await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
+    const square = await Promise.resolve(n * n);
+    return `${n} => ${square}`;
+  });
+});
+```
+
+<!-- endSnippet -->
+
+## Jest
+
+```ts
+import { test } from "@jest/globals";
+import { verifyAllAsync } from "@approval-tests/approvals/lib/Providers/Jest/JestApprovals.js";
+```
+
+<!-- snippet: jest_verify_all_async -->
+
+```mts
+test("approves squares", async () => {
   await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
     const square = await Promise.resolve(n * n);
     return `${n} => ${square}`;
