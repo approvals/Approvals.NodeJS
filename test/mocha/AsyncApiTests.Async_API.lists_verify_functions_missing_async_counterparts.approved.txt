@@ -1,0 +1,16 @@
+lib/Approvals.ts verifyAsJSONAndScrub
+lib/Approvals.ts verifyWithControl
+lib/FileApprover.ts verify
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations1
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations2
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations3
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations4
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations5
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations6
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations7
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations8
+lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations9
+lib/Providers/Jest/JestApprovals.ts verifyAll
+lib/Providers/Mocha/MochaApprovals.ts verifyAll
+lib/Providers/Vitest/VitestApprovals.ts verifyAll
+lib/Utilities/Logger/SimpleLoggerApprovals.ts verifySimpleLogger
