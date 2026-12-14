@@ -24,6 +24,18 @@ export function printArray<T>(
   return text;
 }
 
+export async function printArrayAsync<T>(
+  header: string,
+  list: T[],
+  formatter: (element: T) => string | Promise<string>,
+): Promise<string> {
+  const rows: string[] = [];
+  for (const item of list) {
+    rows.push(await formatter(item));
+  }
+  return printArray(header, rows, (row) => row);
+}
+
 export function printJson(data: any) {
   return JSON.stringify(data, null, "  ");
 }

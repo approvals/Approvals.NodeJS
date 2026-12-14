@@ -2,7 +2,11 @@ import { getConfig, verifyWithControl } from "../../Approvals";
 import { Namer } from "../../Core/Namer";
 import { Options } from "../../Core/Options";
 import StringWriter from "../../StringWriter";
-import { printArray, printJson } from "../../Utilities/Printers";
+import {
+  printArray,
+  printArrayAsync,
+  printJson,
+} from "../../Utilities/Printers";
 import { isFrameworkAvailable } from "../OptionalFramework";
 
 import { getMochaNamer } from "./MochaNamer";
@@ -66,4 +70,16 @@ export function verifyAll<T>(
 ): void {
   const text = printArray(header, list, formatter);
   verify(text, options);
+}
+
+export async function verifyAllAsync<T>(
+  header: string,
+  list: T[],
+  formatter?: (element: T) => string | Promise<string>,
+  options?: Options,
+): Promise<void> {
+  if (!formatter) {
+    return verifyAll(header, list, undefined, options);
+  }
+  verify(await printArrayAsync(header, list, formatter), options);
 }

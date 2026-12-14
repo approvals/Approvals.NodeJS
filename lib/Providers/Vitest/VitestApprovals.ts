@@ -1,7 +1,11 @@
 import { getConfig, verifyWithControl } from "../../Approvals";
 import { Options } from "../../Core/Options";
 import { StringWriter } from "../../StringWriter";
-import { printArray, printJson } from "../../Utilities/Printers";
+import {
+  printArray,
+  printArrayAsync,
+  printJson,
+} from "../../Utilities/Printers";
 import { isFrameworkAvailable } from "../OptionalFramework";
 
 import { getVitestNamer } from "./VitestNamer";
@@ -49,9 +53,5 @@ export async function verifyAllAsync<T>(
   if (!formatter) {
     return verifyAll(header, list, undefined, options);
   }
-  const rows: string[] = [];
-  for (const item of list) {
-    rows.push(await formatter(item));
-  }
-  verifyAll(header, rows, (row) => row, options);
+  verify(await printArrayAsync(header, list, formatter), options);
 }
