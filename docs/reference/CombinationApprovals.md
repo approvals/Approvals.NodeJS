@@ -16,7 +16,7 @@ Each variation array supplies values for the corresponding callback parameter. T
 
 The helper awaits each callback in Cartesian order and verifies the completed `[inputs] => result` rows once. A callback rejection or throw produces an error row and evaluation continues. An empty variation array produces zero rows. With zero variation arrays, the helper calls the callback once with no arguments. Formatting and verification failures reject the returned Promise.
 
-The numbered helper `verifyAllCombinations9Async` requires exactly nine input arrays and follows the same callback and error handling rules.
+The numbered helpers `verifyAllCombinations8Async` and `verifyAllCombinations9Async` require eight and nine input arrays respectively. They follow the same callback and error handling rules.
 
 ## Links
 
