@@ -6,4 +6,3 @@ functions missing async counterparts
 [2] => lib/FileApprover.ts verify
 [3] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations1
 [4] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations2
-[5] => lib/Providers/Jest/CombinationApprovals.ts verifyAllCombinations3
