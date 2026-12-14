@@ -1,6 +1,7 @@
 # Create an async function
 
 If the only function that is passed in is a scrubber, skip. Otherwise:
+
 - [ ] Pick the last entry in the [async API inventory](../test/mocha/AsyncApiTests.Async_API.lists_verify_functions_missing_async_counterparts.approved.txt).
 - [ ] Follow the [feature process](feature_development.process.md). Commit a micro spec and pause for review.
 - [ ] Write failing tests for callback timing, results, and errors.

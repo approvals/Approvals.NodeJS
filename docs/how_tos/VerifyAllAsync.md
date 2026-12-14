@@ -8,7 +8,10 @@ for each row, including any labels you want in the approved file.
 Set the approval file name from the Mocha context before each test.
 
 ```ts
-import { setNamer, verifyAllAsync } from "@approval-tests/approvals/lib/Providers/Mocha/MochaApprovals.js";
+import {
+  setNamer,
+  verifyAllAsync,
+} from "@approval-tests/approvals/lib/Providers/Mocha/MochaApprovals.js";
 
 beforeEach(function () {
   setNamer(this);
@@ -16,7 +19,9 @@ beforeEach(function () {
 ```
 
 <!-- snippet: mocha_verify_all_async -->
+
 <a id='snippet-mocha_verify_all_async'></a>
+
 ```mts
 it("approves squares", async function () {
   await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
@@ -25,6 +30,7 @@ it("approves squares", async function () {
   });
 });
 ```
+
 <sup><a href='/test/mocha/Providers/Mocha/VerifyAllAsyncTests.mts#L15-L22' title='Snippet source file'>snippet source</a> | <a href='#snippet-mocha_verify_all_async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
@@ -36,7 +42,9 @@ import { verifyAllAsync } from "@approval-tests/approvals/lib/Providers/Jest/Jes
 ```
 
 <!-- snippet: jest_verify_all_async -->
+
 <a id='snippet-jest_verify_all_async'></a>
+
 ```mts
 test("approves squares", async () => {
   await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
@@ -45,6 +53,7 @@ test("approves squares", async () => {
   });
 });
 ```
+
 <sup><a href='/test/jest/Providers/VerifyAllAsync.test.mts#L10-L17' title='Snippet source file'>snippet source</a> | <a href='#snippet-jest_verify_all_async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
@@ -56,7 +65,9 @@ import { verifyAllAsync } from "@approval-tests/approvals/lib/Providers/Vitest/V
 ```
 
 <!-- snippet: vitest_verify_all_async -->
+
 <a id='snippet-vitest_verify_all_async'></a>
+
 ```mts
 test("verifyAllAsync", async () => {
   await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
@@ -65,6 +76,7 @@ test("verifyAllAsync", async () => {
   });
 });
 ```
+
 <sup><a href='/test/vitest/Vitest.test.mts#L28-L35' title='Snippet source file'>snippet source</a> | <a href='#snippet-vitest_verify_all_async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 

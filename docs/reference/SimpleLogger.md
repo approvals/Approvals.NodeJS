@@ -2,9 +2,9 @@
 
 Import these helpers from `@approval-tests/approvals/lib/Utilities/Logger/SimpleLoggerApprovals.js`.
 
-| Helper | Callback |
-| --- | --- |
-| `verifySimpleLogger(testName, code, options?)` | `() => void` |
+| Helper                                              | Callback              |
+| --------------------------------------------------- | --------------------- |
+| `verifySimpleLogger(testName, code, options?)`      | `() => void`          |
 | `verifySimpleLoggerAsync(testName, code, options?)` | `() => Promise<void>` |
 
 Both helpers register a Jest test named by the string `testName` and return
