@@ -1,0 +1,40 @@
+# How to approve a list with an async formatter in Vitest
+
+Import `verifyAllAsync` and await it inside your test. Return the complete text
+for each row, including any labels you want in the approved file.
+
+```ts
+import { test } from "vitest";
+import { verifyAllAsync } from "@approval-tests/approvals/lib/Providers/Vitest/VitestApprovals.js";
+```
+
+<!-- snippet: vitest_verify_all_async -->
+
+```mts
+test("verifyAllAsync", async () => {
+  await verifyAllAsync("Squared", [1, 2, 3], async (n) => {
+    const square = await Promise.resolve(n * n);
+    return `${n} => ${square}`;
+  });
+});
+```
+
+<!-- endSnippet -->
+
+The approved file contains the rows in input order.
+
+```text
+Squared
+
+
+1 => 1
+2 => 4
+3 => 9
+```
+
+The formatter can return a string or a promise. Each row finishes before the
+next starts. If a formatter throws or rejects, the test receives the error
+and no partial list is verified.
+
+Omit the formatter to use the same indexed rows as `verifyAll`. Pass
+[Options](../reference/Options.md) as the fourth argument to customize verification.
