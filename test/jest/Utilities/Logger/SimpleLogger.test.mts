@@ -1,8 +1,12 @@
-import { describe, jest, test } from "@jest/globals";
+import { describe, expect, jest, test } from "@jest/globals";
 
 import { verify } from "../../../../lib/Providers/Jest/JestApprovals.js";
 import { SimpleLogger } from "../../../../lib/Utilities/Logger/SimpleLogger.js";
-import { verifySimpleLogger } from "../../../../lib/Utilities/Logger/SimpleLoggerApprovals.js";
+import {
+  runSimpleLoggerAsync,
+  verifySimpleLogger,
+  verifySimpleLoggerAsync,
+} from "../../../../lib/Utilities/Logger/SimpleLoggerApprovals.js";
 
 function withoutStdout(code: () => void) {
   const write = jest
@@ -34,6 +38,32 @@ function methodWithReturnValue(name: string, age: number): string {
 }
 
 describe("SimpleLogger", () => {
+  // begin-snippet: verify_simple_logger_async
+  verifySimpleLoggerAsync("loading a message", async () => {
+    SimpleLogger.message("Loading");
+    const message = await Promise.resolve("Hello");
+    SimpleLogger.message(message);
+  });
+  // end-snippet
+
+  test("failed callbacks leave partial logs unverified", async () => {
+    const failure = new Error("Loading failed");
+    function fail(): never {
+      SimpleLogger.message("Loading");
+      throw failure;
+    }
+
+    for (const code of [fail, async () => fail()]) {
+      let verified = false;
+      await expect(
+        runSimpleLoggerAsync(code, () => {
+          verified = true;
+        }),
+      ).rejects.toBe(failure);
+      expect(verified).toBe(false);
+    }
+  });
+
   test("variable with list", () => {
     const output = SimpleLogger.logToString();
     logVariables();
