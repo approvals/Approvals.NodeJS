@@ -163,14 +163,14 @@ export const reporters: { MultiReporter: any } = {
  * @param {string} testName - A file name safe string to call the file associated with this test.
  * @param {(string|Buffer)} data - Either the string to save as a text file or a Buffer that represents an image
  * @param {*} scrubber - A function that takes a string and returns a string. Approvals will call this if it exists to scrub the "data" before writing to any files.
- * @param {*} optionsOverride - An object that can contain configurational overrides as defined in the approvals configuration object.
+ * @param {*} [optionsOverride] - An object that can contain configurational overrides as defined in the approvals configuration object.
  */
-function verifyAndScrub(
+export function verifyAndScrub(
   dirName: string,
   testName: string,
-  data: BinaryWriter | string,
+  data: Buffer | string,
   scrubber: Scrubber,
-  optionsOverride: any,
+  optionsOverride?: any,
 ): void {
   scrubber = scrubber || Scrubbers.noScrubber;
 

@@ -338,7 +338,7 @@ Approvals module.
         * [~configure(overrideOptions)](#module_approvals..configure)
         * [~getConfig(overrideOptions)](#module_approvals..getConfig) ⇒ <code>Object</code>
         * [~mocha(optionalBaseDir)](#module_approvals..mocha)
-        * [~verifyAndScrub(dirName, testName, data, scrubber, optionsOverride)](#module_approvals..verifyAndScrub)
+        * [~verifyAndScrub(dirName, testName, data, scrubber, [optionsOverride])](#module_approvals..verifyAndScrub)
         * [~verify(dirName, testName, data, optionsOverride)](#module_approvals..verify)
         * [~verifyAsJSON(dirName, testName, data, optionsOverride)](#module_approvals..verifyAsJSON)
         * [~verifyAsJSONAndScrub(dirName, testName, data, scrubber, optionsOverride)](#module_approvals..verifyAsJSONAndScrub)
@@ -412,7 +412,7 @@ Configure approvals to hook into Mocha tests.
 
 <a name="module_approvals..verifyAndScrub"></a>
 
-### approvals~verifyAndScrub(dirName, testName, data, scrubber, optionsOverride)
+### approvals~verifyAndScrub(dirName, testName, data, scrubber, [optionsOverride])
 Use this to apply the scrubber function to any data before running verify.
 
 **Kind**: inner method of [<code>approvals</code>](#module_approvals)
@@ -423,7 +423,7 @@ Use this to apply the scrubber function to any data before running verify.
 | testName | <code>string</code> | A file name safe string to call the file associated with this test. |
 | data | <code>string</code> \| <code>Buffer</code> | Either the string to save as a text file or a Buffer that represents an image |
 | scrubber | <code>\*</code> | A function that takes a string and returns a string. Approvals will call this if it exists to scrub the "data" before writing to any files. |
-| optionsOverride | <code>\*</code> | An object that can contain configurational overrides as defined in the approvals configuration object. |
+| [optionsOverride] | <code>\*</code> | An object that can contain configurational overrides as defined in the approvals configuration object. |
 
 **Example**
 ```js
