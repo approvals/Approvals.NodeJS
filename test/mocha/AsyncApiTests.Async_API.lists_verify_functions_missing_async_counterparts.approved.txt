@@ -1,4 +1,5 @@
 functions missing async counterparts
 
 
-[0] => lib/Approvals.ts verifyAsJSONAndScrub
+[0] => lib/Approvals.ts verifyAndScrub
+[1] => lib/Approvals.ts verifyAsJSONAndScrub

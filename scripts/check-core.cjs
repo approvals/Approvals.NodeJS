@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const approvals = require("../lib/Approvals");
+const approvals = require("..");
 
 for (const framework of ["Mocha", "Jest", "Vitest"]) {
   const integration = require(
@@ -34,3 +34,16 @@ fs.writeFileSync(
 approvals.verify(directory, "core", "Hello from core");
 assert.equal(fs.existsSync(path.join(directory, "core.received.txt")), false);
 assert.throws(() => approvals.verify(directory, "core", "different text"));
+
+fs.writeFileSync(
+  path.join(directory, "scrubbed.approved.txt"),
+  "Hello <prepared>",
+);
+approvals.verifyAndScrub(
+  directory,
+  "scrubbed",
+  "Hello <unprepared>",
+  (text) => text.replace("<unprepared>", "<prepared>"),
+  { appendEOL: false },
+);
+assert.equal(fs.existsSync(path.join(directory, "scrubbed.received.txt")), false);
